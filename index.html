@@ -4976,7 +4976,14 @@ let step=0;let answers=Array(questions.length).fill(null);const $=id=>document.g
       previousShowResults.apply(this, arguments);
       requestAnimationFrame(function(){
         const results = document.getElementById('results');
-        if(results){ setupScrollReveals(results); }
+        if(results){
+          // Elements have data-motion-reveal-bound="true" in HTML so setupScrollReveals
+          // skips them. Force-reveal them directly with a staggered delay.
+          results.querySelectorAll('.scroll-reveal').forEach(function(el, i){
+            el.style.setProperty('--reveal-index', String(i % 5));
+            setTimeout(function(){ el.classList.add('is-visible'); }, i * 80);
+          });
+        }
       });
     };
   }
